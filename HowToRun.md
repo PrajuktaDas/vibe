@@ -90,18 +90,38 @@ pnpm --filter ./backend build
 
 ### 5. Run the Application
 
+#### Option A: 1-Command Script (Recommended)
+Run both the backend and frontend together from a single terminal in the project root:
+```powershell
+node scripts/dev.mjs
+```
+*(Or `pnpm dev` / `npm run dev`. `node scripts/dev.mjs` avoids Windows PowerShell `pnpm.ps1` execution policy errors and stops both servers cleanly on `Ctrl+C`.)*
+
+
+
+
+
+cd "D:\IIT ROPAR\test-main-2\test-main-2"; node scripts/dev.mjs
+
+
+
+
+
+#### Option B: Command by Command (Two Terminals)
 Open two terminal windows:
 
 - **Terminal 1: Start Backend API Server**
   ```powershell
   cd backend
-  node build/index.js
+  pnpm dev
   ```
+  *(Or `node build/index.js` after building.)*
   *Server runs at `http://localhost:4001` (API Reference at `http://localhost:4001/reference`).*
 
 - **Terminal 2: Start Frontend Dev Server**
   ```powershell
-  pnpm --filter ./frontend dev
+  cd frontend
+  pnpm dev
   ```
   *Frontend runs at `http://localhost:5173/`.*
 
@@ -126,15 +146,24 @@ pnpm --filter ./backend build
 
 ### 3. Run the Application
 
+#### Option A: 1-Command Script (Recommended)
+Run both the backend and frontend together from a single terminal in the project root:
+```bash
+node scripts/dev.mjs
+```
+*(Or `pnpm dev` / `npm run dev`. Press `Ctrl+C` to stop both servers.)*
+
+#### Option B: Command by Command (Two Tabs)
 Open two terminal tabs:
 
 - **Tab 1: Start Backend API Server**
   ```bash
-  cd backend && node build/index.js
+  cd backend && pnpm dev
   ```
+  *(Or `cd backend && node build/index.js` after building.)*
 - **Tab 2: Start Frontend Dev Server**
   ```bash
-  pnpm --filter ./frontend dev
+  cd frontend && pnpm dev
   ```
 
 ---
